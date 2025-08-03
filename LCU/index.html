@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lokesh Cinematic Universe</title>
+  <link rel="icon" href="./android-chrome-512x512.png" type="image/x-icon">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-image: url('https://i.ytimg.com/vi/kY15OKuvfRw/maxresdefault.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 200px;
+      background-color: rgba(0, 0, 0, 0.9);
+      padding-top: 60px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 15px #000;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      padding: 15px 25px;
+      text-decoration: none;
+      color: #facc15;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: #facc15;
+      color: #000;
+    }
+
+    .content {
+      margin-left: 200px;
+      width: calc(100% - 200px);
+      display: none;
+    }
+
+    .content.active {
+      display: block;
+    }
+
+    .head {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 20px #000;
+    }
+
+    .head h1 {
+      font-size: 2.8rem;
+      color: #facc15;
+      text-shadow: 0 0 10px #facc15, 0 0 20px #facc15;
+    }
+
+    .founder-title {
+      font-size: 1.5rem;
+      margin-top: 15px;
+      color: #fff;
+    }
+
+    .about-section {
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #000;
+      color: #fff;
+      text-align: center;
+    }
+
+    .about-section img {
+      width: 300px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .about-section h2 {
+      color: #facc15;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px #facc15;
+    }
+
+    .about-section p {
+      text-align: justify;
+      line-height: 1.8;
+    }
+
+    .carousel {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 30px;
+      padding: 30px;
+      width: 100%;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .carousel-item img {
+      max-height: 350px;
+      width: auto;
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .carousel-item img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #facc15;
+    }
+
+    .carousel-item span {
+      font-weight: bold;
+      color: #facc15;
+      text-shadow: 0 0 10px #000;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 20px;
+      max-width: 400px;
+      margin: 40px auto;
+      border-radius: 15px;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+      text-align: center;
+      animation: pulseGlow 2s infinite;
+    }
+
+    .login-box h2 {
+      color: #facc15;
+      margin-bottom: 10px;
+      text-shadow: 0 0 5px #facc15, 0 0 10px #facc15;
+      font-size: 1.2rem;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .login-box button {
+      background-color: #facc15;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .star-rating {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .star-rating span {
+      font-size: 25px;
+      cursor: pointer;
+      color: #ccc;
+      transition: color 0.3s;
+    }
+
+    .star-rating span:hover,
+    .star-rating span:hover ~ span {
+      color: #facc15;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(255, 255, 255, 0.4); }
+      100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.2); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding-top: 10px;
+        position: static;
+      }
+
+      .content {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .carousel {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .carousel-item img {
+        max-height: 200px;
+      }
+
+      .about-section img {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+  <script>
+    function showHome() {
+      document.querySelector('.content').classList.add('active');
+    }
+    window.onload = showHome;
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <a href="#" onclick="showHome()">Home</a>
+    <a href="#about">About</a>
+    <a href="#movies">Movies</a>
+    <a href="#login">Login/Sign In</a>
+  </div>
+
+  <div class="content">
+    <div class="head">
+      <h1>Lokesh Cinematic Universe</h1>
+      <div class="founder-title">Founder of LCU [Lokesh Kanagaraj]</div>
+    </div>
+
+    <div class="about-section" id="about">
+      <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT1NbuPjwPm50Hnh4LhpU1hLo05ILaPU_UYrhU46TA4JlRrjlRRGG9aREkkrtSYN3X2G1xoibo-GE5SWX8t-1q-6-1M8Cb1Jp2evBD_T5U" />
+      <h2>Lokesh Kanagaraj</h2>
+      <p>
+        Lokesh Kanagaraj (born 14 March 1986) is an Indian film director, screenwriter and producer who works in Tamil cinema.
+        He started his career with a short film in the 2016 anthology <em>Aviyal</em>, then directed his first feature film <em>Maanagaram</em> (2017).
+        He created the Lokesh Cinematic Universe (LCU) franchise after the success of <em>Kaithi</em> (2019).
+        He directed <em>Master</em> (2021), <em>Vikram</em> (2022), and <em>Leo</em> (2023) which became one of the highest grossing Indian films.
+        He is also working on a musical project titled <strong>Inimel</strong> with Shruti Haasan.
+      </p>
+    </div>
+
+    <div class="carousel" id="movies">
+      <div class="carousel-item">
+        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/b4a1ba87123937.5daeb6af5f27c.jpg" alt="Kaithi">
+        <span>KAITHI (2019)</span>
+      </div>
+      <div class="carousel-item">
+        <img src="https://indiaglitz-media.s3.amazonaws.com/tamil/home/vikram-review03062022m1.jpg" alt="Vikram">
+        <span>VIKRAM (2022)</span>
+      </div>
+      <div class="carousel-item">
+        <img src="https://www.wallsnapy.com/img_gallery/leo-first-look-poster-hd-wallpaper-1200p-5560643.jpg" alt="Leo">
+        <span>LEO (2023)</span>
+      </div>
+      <div class="carousel-item">
+        <img src="https://www.wallsnapy.com/img_gallery/rajini-coolie-movie-wallpaper-1200p-4k-download-7910992.jpg" alt="Coolie">
+        <span>COOLIE (2025)</span>
+      </div>
+      <div class="carousel-item">
+        <img src="https://pbs.twimg.com/media/GLGpbjgWYAE2R1q?format=jpg&name=4096x4096" alt="Benz">
+        <span>BENZ (Upcoming)</span>
+      </div>
+    </div>
+
+    <div class="login-box" id="login">
+      <h2>Login to LCU</h2>
+      <input type="text" placeholder="Phone Number">
+      <input type="email" placeholder="Email">
+      <div class="star-rating">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <button>Submit</button>
+    </div>
+  </div>
+</body>
+</html>
